@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KU Study Mate | 고려대학교 스터디 매칭</title>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Header & Navigation -->
+    <header class="header">
+      <nav class="navbar">
+        <a href="#home" class="brand" id="brand-logo-link">
+          <div class="brand-logo">🐯</div>
+          <div class="brand-text">
+            <span class="brand-title">KU Study Mate</span>
+            <span class="brand-sub">Korea University</span>
+          </div>
+        </a>
+        
+        <ul class="nav-menu" id="nav-menu">
+          <li class="nav-item active" data-target="home">
+            <a href="#home"><i class="fa-solid fa-house"></i> 홈</a>
+          </li>
+          <li class="nav-item" data-target="search">
+            <a href="#search"><i class="fa-solid fa-magnifying-glass"></i> 스터디 찾기</a>
+          </li>
+          <li class="nav-item" data-target="create">
+            <a href="#create"><i class="fa-solid fa-circle-plus"></i> 스터디 모집</a>
+          </li>
+          <li class="nav-item" data-target="mypage">
+            <a href="#mypage"><i class="fa-solid fa-user"></i> 마이페이지</a>
+          </li>
+        </ul>
+
+        <div style="display: flex; align-items: center;">
+          <button class="theme-toggle" id="theme-toggle-btn" title="테마 변경">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button class="menu-btn" id="mobile-menu-btn" title="메뉴 열기">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- View 1: Home View -->
+      <section id="home-view" class="view-section active">
+        <div class="hero-section">
+          <span class="hero-tag">고대생들의 스마트한 공부 메이트 🐯</span>
+          <h1 class="hero-title">함께 공부할 때,<br>성장은 더 빨라집니다.</h1>
+          <p class="hero-desc">전공 과목부터 교양 수업까지, 고대생 동료들을 만나 스터디 그룹을 찾고 함께 과제와 시험을 준비해보세요.</p>
+          <div class="hero-search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="hero-search-input" placeholder="수업명 또는 키워드를 검색해보세요 (예: 자료구조, 경제학원론)">
+            <button id="hero-search-btn">검색</button>
+          </div>
+        </div>
+
+        <div class="stats-banner">
+          <div class="stat-item">
+            <div class="stat-value" id="stat-total-studies">5</div>
+            <div class="stat-label">등록된 스터디</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-active-courses">9</div>
+            <div class="stat-label">대상 교과목</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-user-studies">1</div>
+            <div class="stat-label">내가 참여 중인 스터디</div>
+          </div>
+        </div>
+
+        <h2 class="home-section-title">주요 기능</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3>과목별 스터디 찾기</h3>
+            <p>개설된 수업 이름으로 간편하게 스터디 모집글을 조회하고 바로 참여 신청할 수 있습니다.</p>
+            <a href="#search" class="feature-link nav-shortcut" data-target="search">이동하기 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-users-plus"></i></div>
+            <h3>스터디 모집하기</h3>
+            <p>원하는 수업, 일정, 인원수, 온/오프라인 위치를 설정하여 나만의 스터디 그룹을 모집할 수 있습니다.</p>
+            <a href="#create" class="feature-link nav-shortcut" data-target="create">모집글 작성 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3>마이페이지 & 일정 관리</h3>
+            <p>참여 중인 스터디 목록을 한눈에 보고, 다가오는 과제와 스터디 과업을 체크리스트로 관리할 수 있습니다.</p>
+            <a href="#mypage" class="feature-link nav-shortcut" data-target="mypage">내 페이지로 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="highlight-section">
+          <div class="highlight-header">
+            <h2 class="home-section-title">지금 모집 중인 스터디 🔥</h2>
+            <button class="view-all-btn nav-shortcut" data-target="search">전체 보기</button>
+          </div>
+          <div class="studies-grid" id="home-featured-studies">
+            <!-- Dynamically populated in app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Study Search / List View -->
+      <section id="search-view" class="view-section">
+        <div class="list-page-container">
+          
+          <!-- Sidebar Filters -->
+          <aside class="sidebar-filter">
+            <div class="filter-group">
+              <h3 class="filter-title">수업명 검색</h3>
+              <div class="filter-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="filter-search-input" placeholder="수업명, 방장명 검색...">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">과목 카테고리</h3>
+              <div class="category-list" id="filter-category-list">
+                <button class="category-item active" data-category="all">
+                  <span>전체</span>
+                  <span class="category-count" id="count-all">0</span>
+                </button>
+                <!-- Dynamically populated in app.js -->
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">인기 태그</h3>
+              <div class="tag-cloud" id="filter-tag-cloud">
+                <!-- Dynamically populated in app.js -->
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h3 class="filter-title">모집 상태</h3>
+              <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer;">
+                <input type="checkbox" id="filter-recruiting-only" style="accent-color: var(--ku-crimson);">
+                <span>모집 중인 스터디만 보기</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- Study Results Area -->
+          <div class="list-results-container">
+            <div class="list-results-header">
+              <div class="results-count">검색 결과 <span id="results-count-num">0</span>개</div>
+              <div class="sort-select">
+                <select id="results-sort-select">
+                  <option value="newest">최신 등록순</option>
+                  <option value="name">교과목명순</option>
+                  <option value="members">모집인원 많은순</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="studies-grid" id="search-results-grid">
+              <!-- Dynamically populated in app.js -->
+            </div>
+
+            <div class="no-results" id="search-no-results" style="display: none;">
+              <div class="no-results-icon"><i class="fa-solid fa-folder-open"></i></div>
+              <h3>검색 조건에 맞는 스터디가 없습니다.</h3>
+              <p style="margin-top: 0.5rem;">새로운 스터디를 만들어 방장이 되어보시는 건 어떨까요?</p>
+              <button class="submit-btn nav-shortcut" data-target="create" style="width: auto; display: inline-flex; margin-top: 1.5rem; padding: 0.75rem 2rem;">
+                <i class="fa-solid fa-circle-plus"></i> 스터디 직접 모집하기
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- View 3: Create Study View -->
+      <section id="create-view" class="view-section">
+        <div class="form-container">
+          <div class="form-header">
+            <h2>새로운 스터디 개설</h2>
+            <p>수업을 정하고, 마음이 맞는 학우들을 모으기 위한 모집글을 게시해보세요.</p>
+          </div>
+
+          <form id="create-study-form">
+            <div class="form-group">
+              <label class="form-label" for="form-course">교과목명 *</label>
+              <select class="form-control" id="form-course" required>
+                <option value="" disabled selected>교과목을 선택하세요 (목록에 없으면 '직접 입력' 선택)</option>
+                <!-- Dynamically populated from DEFAULT_COURSES -->
+                <option value="custom">직접 입력...</option>
+              </select>
+              <input type="text" class="form-control" id="form-course-custom" placeholder="교과목명을 직접 입력하세요" style="display: none; margin-top: 0.5rem;">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-title">스터디 제목 *</label>
+              <input type="text" class="form-control" id="form-title" placeholder="예: [컴퓨터학과] 자료구조 에이플 기원 과제 풀이 스터디" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-desc">스터디 소개글 *</label>
+              <textarea class="form-control" id="form-desc" placeholder="스터디 목표, 진행 방식, 선수 지식 등 자유롭게 작성해주세요." required></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="form-limit">모집 인원 (정원) *</label>
+                <select class="form-control" id="form-limit" required>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4" selected>4명</option>
+                  <option value="5">5명</option>
+                  <option value="6">6명</option>
+                  <option value="7">7명</option>
+                  <option value="8">8명</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-location">모집 위치/공간 *</label>
+                <select class="form-control" id="form-location" required>
+                  <option value="하나스퀘어 지하 스터디룸">하나스퀘어 지하 스터디룸</option>
+                  <option value="중앙도서관 3층 협업공간">중앙도서관 3층 협업공간</option>
+                  <option value="과학도서관 스터디실">과학도서관 스터디실</option>
+                  <option value="백주년기념삼성관 C-Lounge">백주년기념삼성관 C-Lounge</option>
+                  <option value="우정정보관 스터디룸">우정정보관 스터디룸</option>
+                  <option value="경영대 LG-POSCO관">경영대 LG-POSCO관</option>
+                  <option value="온라인 (Zoom / Discord)">온라인 (Zoom / Discord)</option>
+                  <option value="직접 결정 (추후 조율)">직접 결정 (추후 조율)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-schedule">진행 시간/일정 *</label>
+              <input type="text" class="form-control" id="form-schedule" placeholder="예: 매주 화요일 16:00 - 18:00 (협의 가능)" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-tags">태그 (쉼표로 구분)</label>
+              <input type="text" class="form-control" id="form-tags" placeholder="예: A+, 컴공, 코딩, 초보환영">
+              <span class="form-help">스터디 특징을 해시태그로 쉼표(,)를 통해 최대 4개까지 구분하여 입력할 수 있습니다.</span>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <i class="fa-solid fa-circle-plus"></i> 스터디 모집글 등록하기
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- View 4: My Page View -->
+      <section id="mypage-view" class="view-section">
+        <div class="profile-grid">
+          
+          <!-- Left: User Profile Summary -->
+          <aside class="profile-card">
+            <div class="avatar-wrapper">🐯</div>
+            <h2 class="profile-name" id="profile-name">김고대</h2>
+            <div class="profile-major" id="profile-major">컴퓨터학과</div>
+            
+            <div class="profile-details">
+              <div class="p-detail-item">
+                <span class="p-label">학번</span>
+                <span class="p-val" id="profile-student-id">2024130456</span>
+              </div>
+              <div class="p-detail-item">
+                <span class="p-label">이메일</span>
+                <span class="p-val" id="profile-email">korea_tiger@korea.ac.kr</span>
+              </div>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+              <span class="p-label" style="font-size: 0.85rem; font-weight: 600;">자기소개</span>
+              <button id="profile-bio-edit-btn" style="color: var(--ku-crimson); font-size: 0.8rem; font-weight: 700;">
+                <i class="fa-solid fa-pen-to-square"></i> 편집
+              </button>
+            </div>
+            
+            <div class="profile-bio" id="profile-bio-container">
+              <p id="profile-bio-text">코딩 공부와 웹 개발에 관심이 많은 고대 호랑이입니다! 🐯 자료구조랑 알고리즘 같이 공부할 분 환영해요.</p>
+              <div id="profile-bio-edit-area" style="display: none;">
+                <textarea class="form-control" id="profile-bio-input" style="font-size: 0.85rem; min-height: 80px; padding: 0.5rem; margin-bottom: 0.5rem;"></textarea>
+                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                  <button id="profile-bio-cancel-btn" style="font-size: 0.75rem; background: var(--border-color); padding: 0.3rem 0.6rem; border-radius: 4px;">취소</button>
+                  <button id="profile-bio-save-btn" style="font-size: 0.75rem; background: var(--ku-crimson); color: white; padding: 0.3rem 0.6rem; border-radius: 4px;">저장</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: Dashboard (Joined Studies & Interactive Task Management) -->
+          <div class="dashboard-col">
+            
+            <!-- Joined Studies List -->
+            <div class="dashboard-card">
+              <div class="db-card-header">
+                <h3 class="db-card-title"><i class="fa-solid fa-users"></i> 내가 참여 중인 스터디</h3>
+                <span class="db-count" id="mypage-joined-count">0</span>
+              </div>
+              <div class="studies-grid" id="mypage-joined-grid">
+                <!-- Dynamically populated in app.js -->
+              </div>
+            </div>
+
+            <!-- Task & Assignment Planner -->
+            <div class="dashboard-card">
+              <div class="db-card-header">
+                <h3 class="db-card-title"><i class="fa-solid fa-calendar-check"></i> 나의 스터디 & 과제 계획표</h3>
+                <span class="db-count" id="mypage-task-count">0</span>
+              </div>
+
+              <!-- Task List -->
+              <div class="task-list" id="mypage-task-list">
+                <!-- Dynamically populated in app.js -->
+              </div>
+
+              <!-- Task Creation Inline Form -->
+              <form class="task-form-inline" id="mypage-task-add-form">
+                <input type="text" class="form-control" id="task-new-title" placeholder="과제 내용 또는 공부 목표 입력..." required style="height: 38px;">
+                
+                <select class="form-control" id="task-new-course" required style="height: 38px;">
+                  <option value="" disabled selected>연관 교과목</option>
+                  <!-- Dynamically populated -->
+                  <option value="기타/개인">기타/개인</option>
+                </select>
+
+                <input type="date" class="form-control" id="task-new-due" required style="height: 38px; min-width: 130px;">
+                
+                <button type="submit" class="task-add-btn" style="height: 38px; display: flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-plus" style="margin-right: 4px;"></i> 일정 추가
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="#home" class="nav-shortcut" data-target="home">홈</a>
+          <a href="#search" class="nav-shortcut" data-target="search">스터디 찾기</a>
+          <a href="#create" class="nav-shortcut" data-target="create">스터디 모집</a>
+          <a href="#mypage" class="nav-shortcut" data-target="mypage">마이페이지</a>
+        </div>
+        <p>&copy; 2026 KU Study Mate. Created for Korea University Students. All Rights Reserved.</p>
+        <p style="font-size: 0.75rem; opacity: 0.6; margin-top: 0.25rem;">본 사이트는 데모 정적 웹앱으로, 데이터는 개인 브라우저에 임시 저장됩니다.</p>
+      </div>
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
